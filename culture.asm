@@ -3,7 +3,7 @@
 // How sharply they turn changes over time, so the network never settles.
 // Keys drop cells on the slide at the place the key has on the keyboard,
 // space scatters the colony.
-// A needle falls through the culture and plays a note on every vein it touches.
+// An invisible needle falls through the culture and plays a note on every vein it touches.
 //
 // Commodore 64. Fits in 1024 bytes. After culture.s, a 446 byte PC boot sector.
 //
@@ -21,7 +21,6 @@
 .const H      = 100
 
 .const SCREEN = $0400
-.const SPRITE = $0e00
 .const ZERO   = $1d00    // empty: above the slide, the slide, below it, two tables
 .const BITMAP = $2000
 .const weight = $4200    // bitmap byte -> strength of its four pixels together
@@ -98,8 +97,6 @@ start:
     sta hd,x                // headings: all around
     lda #0
     sta $d400,x
-    sta SPRITE,x
-    sta $d027               // a black needle
     inx
     bne !-
 
@@ -245,17 +242,7 @@ tables:
     lda #$60                // rts
     sta (ptr),y
 
-    ldx #27                 // the needle is a sprite
-    lda #$c0
-!:  sta SPRITE,x
-    dex
-    dex
-    dex
-    bpl !-
-    lda #SPRITE/64
-    sta SCREEN+$3f8
     lda #1
-    sta $d015
     sta $d021
     lda #$8f
     sta $d418
@@ -519,15 +506,6 @@ irq:
     sta nx
     ldy #0
 !:  sty nrow
-    tya
-    asl
-    adc #42                 // the tip is the last of its 10 lines
-    sta $d001
-    lda nx
-    adc #12
-    asl
-    sta $d000
-    rol $d010
     clc
     ldx nx
     lda ylo+BIAS,y

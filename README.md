@@ -1,12 +1,12 @@
 # Culture for the Commodore 64
 
-128 slime mould cells grow on a microscope slide, in a PRG of 1006 bytes.
+128 slime mould cells grow on a microscope slide, in a PRG of 962 bytes.
 
-![The network after 25 seconds](culture.png)
+![The network after 28 seconds](culture.png)
 
 Each cell looks ahead, left and right, turns to the strongest trail, steps, and
 leaves its own trail. How sharply the cells turn changes over time, so the
-network never settles. A needle falls through the culture and plays a note on
+network never settles. An invisible needle falls through the culture and plays a note on
 every vein it touches.
 
 This is a C64 version of `culture.s`, a 446 byte PC boot sector from
